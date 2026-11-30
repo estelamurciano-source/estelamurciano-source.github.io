@@ -379,7 +379,7 @@ footer a{color:#D9D1E3}
             <li><b>Garantía de 14 días:</b> si no es para ti, te devuelvo el dinero.</li>
           </ul>
           <div class="bloque-form unirse-caja" id="uno-clic">
-    <button type="button" class="btn btn-unirse">Reservar mi sitio en la clase del 29</button>
+    <button type="button" class="btn btn-unirse">Quiero mi plaza en la lista</button>
     <p class="rgpd">Uso el nombre y el email que acabas de darme. Gratis y sin compromiso.</p>
   </div>
         </div>
@@ -404,7 +404,7 @@ footer a{color:#D9D1E3}
   <section class="final">
     <div class="wrap estrecho" style="margin-inline:auto">
       <h2>Grupo fundador: te aviso antes que a nadie cuando abra.</h2>
-      <a class="cta" href="#uno-clic">Reservar mi sitio en la clase del 29</a>
+      <a class="cta" href="#uno-clic">Quiero mi plaza en la lista</a>
     </div>
   </section>
 </div>
@@ -582,7 +582,7 @@ footer a{color:#D9D1E3}
       <div style="margin-top:24px">
         <details><summary>¿De verdad es gratis?</summary><p>Sí. Es un regalo completo, no una prueba. No te pido tarjeta.</p></details>
         <details><summary>¿Qué es Estela IA?</summary><p>Una inteligencia artificial entrenada con mi sistema de Alto Rendimiento Consciente para hablarte como yo. Si se lo preguntas, te dirá que es una IA.</p></details>
-        <details><summary>¿Qué pasa después de las 7 noches?</summary><p>Te quedas con todo: tu carta, tu plan, tu código y el chat, para usarlo siempre que quieras. Si quieres ir más allá, al darte tu regalo te cuento cómo reservar tu sitio en la clase en directo del 29 de diciembre.</p></details>
+        <details><summary>¿Qué pasa después de las 7 noches?</summary><p>Te quedas con todo: tu carta, tu plan, tu código y el chat, para usarlo siempre que quieras. Si quieres ir más allá, al darte tu regalo te cuento cómo entrar en la lista de espera del programa de 12 semanas.</p></details>
         <details><summary>¿En qué IA funciona?</summary><p>En ChatGPT (donde mejor funciona), Gemini, Claude o Copilot. La versión gratis vale.</p></details>
         <details><summary>¿Es terapia?</summary><p>No. Es para dar tus primeros pasos en tu día a día. Si estás pasando por algo grave, busca a un profesional de la salud.</p></details>
       </div>
@@ -625,7 +625,7 @@ footer a{color:#D9D1E3}
         <li><b>Beca fundadora: 47 USD,</b> pago único. Es el precio más bajo que tendrá el programa: la siguiente edición costará 97 USD.</li>
         <li><b>Sesión semanal en directo conmigo,</b> solo en el grupo fundador.</li>
       </ul>
-      <div class="unirse-caja"><button type="button" class="btn btn-unirse">Reservar mi sitio en la clase del 29</button>
+      <div class="unirse-caja"><button type="button" class="btn btn-unirse">Quiero mi plaza en la lista</button>
       <p class="rgpd">Gratis y sin compromiso. Uso el nombre y el email que acabas de darme y te aviso antes que a nadie cuando abra.</p></div>
       <a class="ver-mas" href="#lista-entrega">Ver todo lo que incluye ↓</a>
     </div>
@@ -638,7 +638,7 @@ footer a{color:#D9D1E3}
     <label class="campo" for="email-3">Tu email<input type="email" name="email" id="email-3" autocomplete="email" inputmode="email" required maxlength="160"></label>
     <div class="trampa" aria-hidden="true"><input type="text" name="web" id="web-3" tabindex="-1" autocomplete="off"></div>
     <p class="error" role="alert" hidden></p>
-    <button class="btn" type="submit">Reservar mi sitio en la clase del 29</button>
+    <button class="btn" type="submit">Quiero mi plaza en la lista</button>
     <p class="rgpd">Gratis y sin compromiso. Al enviar, aceptas la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
   </form>
 </template>
@@ -767,7 +767,7 @@ const PROMPT = "Eres Estela IA: la versión con IA de Estela Murciano. Durante 7
     const bs = [...ent.querySelectorAll(".historia b")].find(b=>b.textContent.indexOf("De ahí nace mi programa")>-1);
     if(bs) bs.textContent = "De ahí nace este programa: el sistema que me sacó de ahí, para que tú también llegues hasta el final.";
     const cu = ent.querySelector(".historia .cuerpo");
-    if(cu && !cu.querySelector("a.btn")){ const a = document.createElement("a"); a.className = "btn"; a.href = "#uno-clic"; a.style.cssText = "margin-top:22px;display:inline-block"; a.textContent = "Reservar mi sitio en la clase del 29"; cu.appendChild(a); }
+    if(cu && !cu.querySelector("a.btn")){ const a = document.createElement("a"); a.className = "btn"; a.href = "#uno-clic"; a.style.cssText = "margin-top:22px;display:inline-block"; a.textContent = "Quiero mi plaza en la lista"; cu.appendChild(a); }
     const bl = ent.querySelector(".autoridad-sec .bio-lead");
     if(bl) bl.textContent = bl.textContent.replace("Estela IA es ese trabajo","Este programa es ese trabajo");
     document.querySelectorAll("#inicio, main, #fija").forEach(el=>el.hidden = true);

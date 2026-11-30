@@ -292,6 +292,7 @@ footer a{color:#D9D1E3}
 .prog-cab h2 span{color:var(--lila);display:block}
 .programa .lead{color:#CFC6DA}
 .prog-grid{margin-top:40px;display:grid;gap:22px}
+.programa-incluye .prog-grid{margin-top:0}
 .prog-que{display:grid;gap:12px;align-content:start}
 .mini{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B9AFC6}
 .pi{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#2A2531;border:1px solid #3A3343;border-radius:14px;padding:16px}
@@ -363,6 +364,10 @@ footer a{color:#D9D1E3}
         <p class="lead">Un hábito tarda de media 66 días en volverse automático (Lally y otros, 2010), y ahí es donde la mayoría lo deja. Por eso estoy preparando un programa de 12 semanas con mi sistema completo, para que esta vez llegues hasta el final.</p>
         <div class="resultado oscuro"><p class="r-tit">Tu resultado en 12 semanas</p><p>Dejas de soñar con esa persona y empiezas a vivir como ella, y ves, medido, todo lo que has cambiado. Y sin hacerlo a solas: Estela IA cada día, un grupo que avanza contigo y sesiones en directo.</p></div>
       </div>
+    </div>
+  </section>
+  <section class="programa programa-incluye" id="programa-incluye">
+    <div class="wrap">
       <div class="prog-grid">
         <div class="prog-que">
           <p class="mini">Lo que incluye</p>
@@ -625,7 +630,7 @@ footer a{color:#D9D1E3}
       </ul>
       <div class="unirse-caja"><button type="button" class="btn btn-unirse">Quiero mi plaza en la lista</button>
       <p class="rgpd">Gratis y sin compromiso. Uso el nombre y el email que acabas de darme y te aviso antes que a nadie cuando abra.</p></div>
-      <a class="ver-mas" href="#lista-entrega">Ver todo lo que incluye ↓</a>
+      <a class="ver-mas" href="#programa-incluye">Ver todo lo que incluye ↓</a>
     </div>
   </div>
 </template>
@@ -761,7 +766,9 @@ const PROMPT = "Eres Estela IA: la versión con IA de Estela Murciano. Durante 7
   }
   function mostrarEntrega(){
     const ent = document.getElementById("entrega"), ref = document.getElementById("faq-programa");
-    [document.querySelector("section.historia"), document.querySelector("section.autoridad-sec")].forEach(el=>{ if(el && ent && ref) ent.insertBefore(el, ref); });
+    const inc = document.getElementById("programa-incluye"), hi = document.querySelector("section.historia"), au = document.querySelector("section.autoridad-sec");
+    if(hi && ent && inc) ent.insertBefore(hi, inc);
+    if(au && ent && ref) ent.insertBefore(au, ref);
     const bs = [...ent.querySelectorAll(".historia b")].find(b=>b.textContent.indexOf("De ahí nace mi programa")>-1);
     if(bs) bs.textContent = "De ahí nace este programa: el sistema que me sacó de ahí, para que tú también llegues hasta el final.";
     const cu = ent.querySelector(".historia .cuerpo");

@@ -845,6 +845,16 @@ const PROMPT = "Eres Estela IA: la versión con IA de Estela Murciano. Durante 7
   }
   document.querySelectorAll(".form-regalo").forEach(prepararForm);
   if(location.hash === "#programa") verPrograma();
+  (function(){
+    const q = new URLSearchParams(location.search), e = q.get("baja"), tk = q.get("t");
+    if(!e || !tk) return;
+    document.body.innerHTML = '<main style="max-width:520px;margin:15vh auto;padding:24px;text-align:center"><p id="baja-msg" style="font-size:18px;line-height:1.6">Un segundo…</p></main>';
+    const msg = document.getElementById("baja-msg");
+    fetch(CONFIG.SUPABASE_URL + "/rest/v1/rpc/baja_email", { method:"POST", headers:{ "apikey":CONFIG.SUPABASE_ANON_KEY, "Content-Type":"application/json" }, body: JSON.stringify({ e:e, t:tk }) })
+      .then(r=>{ if(!r.ok) throw 0; return r.json(); })
+      .then(m=>{ msg.textContent = m; })
+      .catch(()=>{ msg.textContent = "No se ha podido. Escríbeme a cliente.murciano@gmail.com y te doy de baja."; });
+  })();
 
   const fija = document.getElementById("fija");
   if(fija && "IntersectionObserver" in window){
